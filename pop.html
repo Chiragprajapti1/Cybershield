@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberShield</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Header -->
+  <div class="header">
+    <span class="header-icon">🛡️</span>
+    <span>CyberShield</span>
+  </div>
+
+  <!-- Status Card -->
+  <div class="status-card">
+    <div class="status-row">
+      <div class="status-left">
+        <span id="securityStatus" class="status-indicator active"></span>
+        <span id="statusText" class="status-text">Protection Active</span>
+      </div>
+      <button id="toggleBtn" class="toggle-btn">ON</button>
+    </div>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-icon">🌐</span>
+      <span id="totalRequests" class="stat-value">0</span>
+      <span class="stat-label">Requests</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">🚫</span>
+      <span id="blockedRequests" class="stat-value">0</span>
+      <span class="stat-label">Blocked</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-icon">⚠️</span>
+      <span id="threatsDetected" class="stat-value">0</span>
+      <span class="stat-label">Threats</span>
+    </div>
+  </div>
+
+  <!-- Risk Assessment Card -->
+  <div class="risk-card">
+    <div class="risk-header">
+      <span class="risk-icon">🔍</span>
+      <span class="risk-title">Current Page Safety</span>
+    </div>
+    <div class="risk-display">
+      <div class="risk-circle safe" id="riskCircle" style="--progress: 0%">
+        <span id="currentRiskScore" class="risk-percentage">0%</span>
+      </div>
+      <div class="risk-info">
+        <p id="currentStatus" class="risk-status safe">Safe</p>
+        <p id="currentDetails" class="risk-details">Click a demo button below to see different traffic types</p>
+      </div>
+    </div>
+    <button id="analyzeBtn" class="analyze-btn">
+      <span>⚡</span>
+      <span>Analyze Page</span>
+    </button>
+  </div>
+
+  <!-- Monitor Bar -->
+  <div class="monitor-bar">
+    <div class="monitor-status">
+      <span class="monitor-dot" id="monitorDot"></span>
+      <span class="monitor-text" id="monitorStatus">Monitoring</span>
+    </div>
+    <div class="monitor-stats">
+      <div class="monitor-stat">
+        <span id="requestsPerMin" class="monitor-value">0</span>
+        <span class="monitor-label">req/min</span>
+      </div>
+      <div class="monitor-stat">
+        <span id="threatsPerMin" class="monitor-value">0</span>
+        <span class="monitor-label">threats</span>
+      </div>
+      <div class="monitor-stat">
+        <span id="filterEfficiency" class="monitor-value">100%</span>
+        <span class="monitor-label">efficiency</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activity Card -->
+  <div class="activity-card">
+    <div class="activity-header">
+      <div class="activity-title">
+        <span>📊</span>
+        <span>Recent Activity</span>
+      </div>
+      <button id="clearHistoryBtn" class="footer-btn">Clear</button>
+    </div>
+    <div id="activityList" class="activity-list">
+      <div class="activity-item">
+        <span class="activity-icon">🛡️</span>
+        <div class="activity-content">
+          <p class="activity-text">CyberShield activated - Protection active</p>
+          <p class="activity-time">Just now</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Activity Log Section - WEEK 2 -->
+  <div class="activity-log-section">
+    <div class="activity-log-header">
+      <div class="activity-log-title">
+        <span>📋</span>
+        <span>Activity Log</span>
+      </div>
+      <div class="activity-log-actions">
+        <button id="logSearchBtn" class="footer-btn">🔍</button>
+        <button id="logExportBtn" class="footer-btn">📤</button>
+        <button id="clearLogBtn" class="footer-btn">🗑️</button>
+      </div>
+    </div>
+    
+    <!-- Filter Tabs -->
+    <div class="log-filter-tabs">
+      <button class="log-filter-tab active" data-filter="all">All</button>
+      <button class="log-filter-tab" data-filter="blocked">Blocked</button>
+      <button class="log-filter-tab" data-filter="threats">Threats</button>
+      <button class="log-filter-tab" data-filter="warnings">Warnings</button>
+    </div>
+    
+    <!-- Search Box -->
+    <div id="logSearchBox" class="log-search-box" style="display: none;">
+      <input type="text" id="logSearchInput" placeholder="Search by domain or URL...">
+      <button id="logSearchClose" class="log-search-close">×</button>
+    </div>
+    
+    <!-- Log Stats -->
+    <div class="log-stats">
+      <span id="logTotalCount">0 events</span>
+      <span id="logFilteredCount">Showing all</span>
+    </div>
+    
+    <!-- Activity Log List -->
+    <div id="activityLogList" class="activity-log-list">
+      <div class="log-empty">
+        <div class="log-empty-icon">📋</div>
+        <div class="log-empty-text">No activity logs found</div>
+      </div>
+    </div>
+    
+    <!-- Pagination -->
+    <div class="log-pagination">
+      <button id="logPrevPage" class="pagination-btn" disabled>←</button>
+      <span id="logPageInfo">Page 1/1</span>
+      <button id="logNextPage" class="pagination-btn" disabled>→</button>
+    </div>
+  </div>
+
+  <!-- DEMO MODE - Three Security Levels -->
+  <div class="demo-section">
+    <div class="demo-title">🎬 DEMO MODE - Click to See Traffic Types</div>
+    <div class="demo-buttons">
+      <button id="demoSafe" class="demo-btn-safe">
+        <span class="demo-icon">✅</span>
+        <span class="demo-label">SAFE</span>
+        <span class="demo-desc">Low Risk (0-20%)</span>
+      </button>
+      
+      <button id="demoMedium" class="demo-btn-medium">
+        <span class="demo-icon">⚠️</span>
+        <span class="demo-label">MEDIUM</span>
+        <span class="demo-desc">Caution (40-60%)</span>
+      </button>
+      
+      <button id="demoHigh" class="demo-btn-high">
+        <span class="demo-icon">🚨</span>
+        <span class="demo-label">HIGH RISK</span>
+        <span class="demo-desc">Danger (70-100%)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Educational Section - Tutorial & Threat Guide -->
+  <div class="education-section">
+    <div class="education-title">📚 Learn Cybersecurity</div>
+    <div class="education-buttons">
+      <button id="startTutorialBtn" class="edu-btn-tutorial">
+        <span class="edu-icon">📖</span>
+        <span class="edu-label">Start Tutorial</span>
+        <span class="edu-desc">Interactive lessons</span>
+      </button>
+      
+      <button id="threatGuideBtn" class="edu-btn-guide">
+        <span class="edu-icon">🛡️</span>
+        <span class="edu-label">Threat Guide</span>
+        <span class="edu-desc">Learn about threats</span>
+      </button>
+    </div>
+    <div class="progress-container">
+      <div class="progress-label">
+        <span>Tutorial Progress</span>
+        <span id="tutorialProgress">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div id="tutorialProgressBar" class="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tutorial Modal -->
+  <div id="tutorialModal" class="modal-overlay">
+    <div class="modal-content tutorial-modal">
+      <div class="modal-header">
+        <span id="tutorialModalIcon" class="modal-icon">📖</span>
+        <span id="tutorialModalTitle" class="modal-title">Tutorial</span>
+        <button id="closeTutorialBtn" class="modal-close">×</button>
+      </div>
+      <div id="tutorialContent" class="tutorial-content">
+        <!-- Dynamic tutorial content will be inserted here -->
+      </div>
+      <div class="tutorial-nav">
+        <button id="tutorialPrevBtn" class="nav-btn">← Previous</button>
+        <span id="tutorialLessonNum" class="lesson-counter">Lesson 1 of 5</span>
+        <button id="tutorialNextBtn" class="nav-btn">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Threat Guide Modal -->
+  <div id="threatGuideModal" class="modal-overlay">
+    <div class="modal-content guide-modal">
+      <div class="modal-header">
+        <span class="modal-icon">🛡️</span>
+        <span class="modal-title">Threat Guide</span>
+        <button id="closeGuideBtn" class="modal-close">×</button>
+      </div>
+      <div id="threatGuideContent" class="guide-content">
+        <!-- Dynamic threat guide content will be inserted here -->
+      </div>
+      <div class="guide-tabs">
+        <button class="tab-btn active" data-tab="phishing">Phishing</button>
+        <button class="tab-btn" data-tab="malware">Malware</button>
+        <button class="tab-btn" data-tab="ransomware">Ransomware</button>
+        <button class="tab-btn" data-tab="password">Password</button>
+        <button class="tab-btn" data-tab="network">Network</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alert Popup -->
+  <div id="alertPopup" class="alert-popup">
+    <div class="alert-header">
+      <span>🚨</span>
+      <span class="alert-title">Security Alert</span>
+      <button id="closeAlertBtn" class="alert-close">×</button>
+    </div>
+    <p id="alertText" class="alert-text">Threat detected!</p>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span class="footer-text">CyberShield v2.0</span>
+    <div class="footer-actions">
+      <button id="dnsToggleBtn" class="footer-btn">DNS Filter</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="pop.js"></script>
+</body>
+</html>
+
